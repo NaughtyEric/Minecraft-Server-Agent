@@ -1,0 +1,24 @@
+# the minecraft server itself, used for debugging
+/minecraft/*
+
+# develop environment
+/.idea/*
+/.venv/*
+
+# python pycache
+__pycache__/
+*.egg-info/
+build/
+dist/
+/MCAgent.exe
+.pytest_cache/
+
+# API credentials
+/tests/test_agent_api.txt
+
+.env
+.env.*
+mcagent-model.txt
+desktop.json
+*.pyc
+/.claude/

@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "minecraft-server-agent"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7,<3"]
+
+[project.optional-dependencies]
+graph = ["langgraph==1.3.4"]
+desktop-build = ["langgraph==1.3.4", "pyinstaller==6.22.3"]
+test = ["pytest>=8,<10", "langgraph==1.3.4"]
+
+[project.scripts]
+minecraft-server-agent = "app.main:main"
+
+[project.gui-scripts]
+minecraft-server-agent-gui = "minecraft_server_agent.interfaces.desktop:main"
+
+[tool.setuptools.package-data]
+"minecraft_server_agent.interfaces" = ["mcagent.ico"]
+
+[tool.setuptools.packages.find]
+where = [".", "src"]
+include = ["app", "app.*", "minecraft_server_agent", "minecraft_server_agent.*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+testpaths = ["tests"]
